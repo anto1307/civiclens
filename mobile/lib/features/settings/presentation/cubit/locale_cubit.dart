@@ -18,7 +18,21 @@ class LocaleState extends Equatable {
 class LocaleCubit extends Cubit<LocaleState> {
   LocaleCubit({
     Locale initialLocale = const Locale(AppConstants.defaultLocaleCode),
-  }) : super(LocaleState(locale: Locale(initialLocale.languageCode)));
+    this._onLocaleChanged,
+  }) : super(
+         LocaleState(
+           locale: Locale(_resolveSupportedCode(initialLocale.languageCode)),
+         ),
+       );
+
+  final void Function(String languageCode)? _onLocaleChanged;
+
+  static String _resolveSupportedCode(String code) {
+    final isSupported = AppLocalizations.supportedLocales.any(
+      (supported) => supported.languageCode == code,
+    );
+    return isSupported ? code : AppConstants.defaultLocaleCode;
+  }
 
   void setLocale(Locale locale) {
     final normalizedCode = locale.languageCode;
@@ -29,6 +43,7 @@ class LocaleCubit extends Cubit<LocaleState> {
       return;
     }
     emit(LocaleState(locale: Locale(normalizedCode)));
+    _onLocaleChanged?.call(normalizedCode);
   }
 
   void toggleLocale() {
@@ -36,5 +51,6 @@ class LocaleCubit extends Cubit<LocaleState> {
         ? AppConstants.tamilLocaleCode
         : AppConstants.defaultLocaleCode;
     emit(LocaleState(locale: Locale(nextCode)));
+    _onLocaleChanged?.call(nextCode);
   }
 }

@@ -18,6 +18,12 @@ void main() {
       cubit.close();
     });
 
+    test('falls back to English when initialLocale is unsupported', () {
+      final cubit = LocaleCubit(initialLocale: const Locale('fr'));
+      expect(cubit.state.locale, const Locale('en'));
+      cubit.close();
+    });
+
     blocTest<LocaleCubit, LocaleState>(
       'emits Tamil locale when setLocale is called with ta',
       build: LocaleCubit.new,

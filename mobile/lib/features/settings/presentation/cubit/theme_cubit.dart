@@ -13,13 +13,18 @@ class ThemeState extends Equatable {
 
 /// Manages light, dark, and system theme modes across the application.
 class ThemeCubit extends Cubit<ThemeState> {
-  ThemeCubit({ThemeMode initialThemeMode = ThemeMode.system})
-    : super(ThemeState(themeMode: initialThemeMode));
+  ThemeCubit({
+    ThemeMode initialThemeMode = ThemeMode.system,
+    this._onThemeModeChanged,
+  }) : super(ThemeState(themeMode: initialThemeMode));
+
+  final void Function(ThemeMode mode)? _onThemeModeChanged;
 
   void setThemeMode(ThemeMode themeMode) {
     if (state.themeMode == themeMode) {
       return;
     }
     emit(ThemeState(themeMode: themeMode));
+    _onThemeModeChanged?.call(themeMode);
   }
 }

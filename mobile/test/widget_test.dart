@@ -5,9 +5,11 @@ import 'package:civiclens/app/di/injection.dart';
 import 'package:civiclens/app/router/app_router.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   setUp(() async {
+    SharedPreferences.setMockInitialValues({});
     await sl.reset();
     await configureDependencies();
   });

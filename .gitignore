@@ -145,3 +145,4 @@ app.*.symbols
 **/google-services.json
 **/.kotlin/
 supabase/.temp/
+supabase/.branches/
