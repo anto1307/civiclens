@@ -1,0 +1,15 @@
+# gradle-wrapper.jar   # Tracked intentionally for reproducible builds / CI
+/.gradle
+/captures/
+# /gradlew             # Tracked intentionally for reproducible builds / CI
+# /gradlew.bat         # Tracked intentionally for reproducible builds / CI
+/local.properties
+GeneratedPluginRegistrant.java
+.cxx/
+.kotlin/
+
+# Remember to never publicly share your keystore.
+# See https://flutter.dev/to/reference-keystore
+key.properties
+**/*.keystore
+**/*.jks

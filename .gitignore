@@ -128,3 +128,20 @@ app.*.symbols
 !.env.example
 .env.json
 
+# Track Flutter app lockfile and Android Gradle wrapper for reproducible builds
+!mobile/pubspec.lock
+!mobile/android/gradlew
+!mobile/android/gradlew.bat
+!mobile/android/gradle/wrapper/gradle-wrapper.jar
+
+# Additional signing credentials, private keys, and tooling caches
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+**/*service-account*.json
+**/*service_account*.json
+**/google-services.json
+**/.kotlin/
+supabase/.temp/
