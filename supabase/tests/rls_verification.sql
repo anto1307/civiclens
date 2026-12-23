@@ -6,7 +6,7 @@
 
 BEGIN;
 
-SELECT plan(64);
+SELECT plan(74);
 
 -- ============================================================================
 -- 1. Schema, RLS enablement, constraints, indexes, and triggers
@@ -449,6 +449,83 @@ SELECT throws_ok(
   NULL,
   'admin_audit_logs rejects UPDATE even as postgres'
 );
+
+-- ============================================================================
+-- 11. Migration 0009: get_issues_in_bounds and soft_delete_issue RPCs
+-- ============================================================================
+SET LOCAL ROLE anon;
+SELECT is(
+  (SELECT array_agg(title) FROM public.get_issues_in_bounds(13.0, 80.2, 13.2, 80.35)),
+  ARRAY['Deep pothole on Anna Salai'],
+  '0009: anon get_issues_in_bounds returns Chennai issue and excludes Mumbai'
+);
+
+SELECT throws_ok(
+  $$ SELECT * FROM public.get_issues_in_bounds(13.5, 80.2, 13.0, 80.35) $$,
+  'P0001',
+  NULL,
+  '0009: get_issues_in_bounds rejects inverted bounding box'
+);
+
+-- Citizen cannot soft-delete issues
+SET LOCAL ROLE authenticated;
+SELECT set_config('request.jwt.claims', '{"sub":"11111111-1111-1111-1111-111111111111","role":"authenticated"}', true);
+SELECT throws_ok(
+  $$ SELECT public.soft_delete_issue((SELECT id FROM public.issues WHERE title = 'Deep pothole on Anna Salai'), 'Trying to delete') $$,
+  'P0001',
+  NULL,
+  '0009: citizen cannot call soft_delete_issue'
+);
+
+-- Moderator requires non-blank reason
+SELECT set_config('request.jwt.claims', '{"sub":"33333333-3333-3333-3333-333333333333","role":"authenticated"}', true);
+SELECT throws_ok(
+  $$ SELECT public.soft_delete_issue((SELECT id FROM public.issues WHERE title = 'Deep pothole on Anna Salai'), '   ') $$,
+  'P0001',
+  NULL,
+  '0009: soft_delete_issue requires a non-blank reason'
+);
+
+-- Moderator soft-deletes issue cleanly
+SELECT ok(
+  (public.soft_delete_issue((SELECT id FROM public.issues WHERE title = 'Deep pothole on Anna Salai'), 'Duplicate spam report')).deleted_at IS NOT NULL,
+  '0009: moderator can soft-delete issue with reason'
+);
+
+-- Soft-deleting an already deleted issue raises error
+SELECT throws_ok(
+  $$ SELECT public.soft_delete_issue((SELECT id FROM public.issues WHERE title = 'Deep pothole on Anna Salai'), 'Again') $$,
+  'P0001',
+  NULL,
+  '0009: soft_delete_issue rejects already-deleted issue'
+);
+
+-- Audit log recorded and active assignment cancelled
+RESET ROLE;
+SELECT is(
+  (SELECT count(*)::int FROM public.admin_audit_logs WHERE action = 'issue_soft_deleted'),
+  1,
+  '0009: soft_delete_issue writes admin_audit_logs entry'
+);
+SELECT is(
+  (SELECT count(*)::int FROM public.issue_assignments WHERE issue_id = (SELECT id FROM public.issues WHERE title = 'Deep pothole on Anna Salai') AND status = 'active'),
+  0,
+  '0009: soft_delete_issue cancels active assignment'
+);
+SELECT is(
+  (SELECT assigned_to FROM public.issues WHERE title = 'Deep pothole on Anna Salai'),
+  NULL,
+  '0009: soft_delete_issue clears issues.assigned_to'
+);
+
+-- Public bounding-box query no longer returns soft-deleted issue
+SET LOCAL ROLE anon;
+SELECT is(
+  (SELECT count(*)::int FROM public.get_issues_in_bounds(13.0, 80.2, 13.2, 80.35)),
+  0,
+  '0009: soft-deleted issue is excluded from public get_issues_in_bounds'
+);
+RESET ROLE;
 
 SELECT * FROM finish();
 ROLLBACK;
