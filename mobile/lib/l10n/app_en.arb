@@ -1,0 +1,91 @@
+{
+  "@@locale": "en",
+  "appTitle": "CivicLens",
+  "@appTitle": {
+    "description": "Application display title"
+  },
+  "navFeed": "Feed",
+  "@navFeed": {
+    "description": "Bottom navigation label for the civic issues feed"
+  },
+  "navReport": "Report",
+  "@navReport": {
+    "description": "Bottom navigation label for reporting a civic issue"
+  },
+  "navProfile": "Profile",
+  "@navProfile": {
+    "description": "Bottom navigation label for the user profile"
+  },
+  "feedTitle": "Community Feed",
+  "@feedTitle": {
+    "description": "App bar title for the Feed screen"
+  },
+  "feedPlaceholderTitle": "Civic Issues Feed",
+  "@feedPlaceholderTitle": {
+    "description": "Placeholder heading on the Feed screen"
+  },
+  "feedPlaceholderDescription": "Browse and track reported civic issues in your area. Backend integration comes next.",
+  "@feedPlaceholderDescription": {
+    "description": "Placeholder description on the Feed screen"
+  },
+  "reportTitle": "Report Issue",
+  "@reportTitle": {
+    "description": "App bar title for the Report screen"
+  },
+  "reportPlaceholderTitle": "Submit a Civic Report",
+  "@reportPlaceholderTitle": {
+    "description": "Placeholder heading on the Report screen"
+  },
+  "reportPlaceholderDescription": "Capture location, photos, and details of local civic issues here.",
+  "@reportPlaceholderDescription": {
+    "description": "Placeholder description on the Report screen"
+  },
+  "profileTitle": "Profile",
+  "@profileTitle": {
+    "description": "App bar title for the Profile screen"
+  },
+  "profilePlaceholderTitle": "Citizen Profile",
+  "@profilePlaceholderTitle": {
+    "description": "Placeholder heading on the Profile screen"
+  },
+  "profilePlaceholderDescription": "View your submitted reports, tracking updates, and account preferences.",
+  "@profilePlaceholderDescription": {
+    "description": "Placeholder description on the Profile screen"
+  },
+  "openSettings": "Open Settings",
+  "@openSettings": {
+    "description": "Button label to navigate to Settings from Profile"
+  },
+  "settingsTitle": "Settings",
+  "@settingsTitle": {
+    "description": "App bar title for the Settings screen"
+  },
+  "settingsLanguageSection": "Language",
+  "@settingsLanguageSection": {
+    "description": "Section heading for language selection in Settings"
+  },
+  "settingsThemeSection": "Appearance",
+  "@settingsThemeSection": {
+    "description": "Section heading for theme mode selection in Settings"
+  },
+  "languageEnglish": "English",
+  "@languageEnglish": {
+    "description": "English language option label"
+  },
+  "languageTamil": "தமிழ் (Tamil)",
+  "@languageTamil": {
+    "description": "Tamil language option label"
+  },
+  "themeSystem": "System default",
+  "@themeSystem": {
+    "description": "System theme mode option label"
+  },
+  "themeLight": "Light",
+  "@themeLight": {
+    "description": "Light theme mode option label"
+  },
+  "themeDark": "Dark",
+  "@themeDark": {
+    "description": "Dark theme mode option label"
+  }
+}
