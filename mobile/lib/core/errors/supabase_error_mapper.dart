@@ -6,7 +6,7 @@ import 'package:civiclens/core/errors/failure.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// Maps Supabase, network, and internal exceptions into typed domain [Failure]s
-/// using safe error keys rather than exposing raw backend messages to UI (L4).
+/// using safe localization-ready error keys rather than exposing raw messages.
 abstract final class SupabaseErrorMapper {
   static Failure map(Object error) {
     if (error is Failure) {
@@ -18,7 +18,10 @@ abstract final class SupabaseErrorMapper {
       return const NetworkFailure();
     }
     if (error is AuthException) {
-      return AuthFailure(message: 'auth_error', code: error.statusCode);
+      return AuthFailure(
+        message: _mapAuthErrorKey(error),
+        code: error.code ?? error.statusCode,
+      );
     }
     if (error is PostgrestException) {
       return ServerFailure(
@@ -41,11 +44,68 @@ abstract final class SupabaseErrorMapper {
       return ServerFailure(message: 'function_error', code: detailCode);
     }
     if (error is app_ex.AuthException) {
-      return AuthFailure(message: 'auth_error', code: error.code);
+      return AuthFailure(
+        message: _mapInternalAuthKey(error.code),
+        code: error.code,
+      );
     }
     if (error is app_ex.ServerException) {
-      return ServerFailure(message: 'server_error', code: error.code);
+      return ServerFailure(
+        message: error.code == 'supabase_not_configured'
+            ? 'supabase_not_configured'
+            : 'server_error',
+        code: error.code,
+      );
     }
     return const UnexpectedFailure();
   }
+
+  static String _mapAuthErrorKey(AuthException error) {
+    final code = error.code?.toLowerCase();
+    final msg = error.message.toLowerCase();
+
+    if (error.statusCode == '429' ||
+        code == 'over_email_send_rate_limit' ||
+        code == 'over_request_rate_limit' ||
+        msg.contains('rate limit')) {
+      return 'rate_limited';
+    }
+    if (code == 'invalid_credentials' ||
+        msg.contains('invalid login credentials')) {
+      return 'invalid_credentials';
+    }
+    if (code == 'email_not_confirmed' || msg.contains('email not confirmed')) {
+      return 'email_not_confirmed';
+    }
+    if (code == 'user_already_exists' ||
+        code == 'email_exists' ||
+        msg.contains('already registered') ||
+        msg.contains('already exists')) {
+      return 'user_already_exists';
+    }
+    if (code == 'weak_password' || msg.contains('weak password')) {
+      return 'weak_password';
+    }
+    if (code == 'session_expired' ||
+        code == 'refresh_token_not_found' ||
+        code == 'refresh_token_already_used' ||
+        msg.contains('session expired') ||
+        msg.contains('jwt expired')) {
+      return 'session_expired';
+    }
+    if (msg.contains('socketexception') ||
+        msg.contains('failed host lookup') ||
+        msg.contains('network')) {
+      return 'network_unavailable';
+    }
+    return 'auth_error';
+  }
+
+  static String _mapInternalAuthKey(String? code) => switch (code) {
+    'session_expired' => 'session_expired',
+    'invalid_credentials' => 'invalid_credentials',
+    'email_not_confirmed' => 'email_not_confirmed',
+    'supabase_not_configured' => 'supabase_not_configured',
+    _ => 'auth_error',
+  };
 }

@@ -11,6 +11,15 @@ abstract final class Validators {
   static bool isValidEmail(String? value) =>
       isNotBlank(value) && _emailPattern.hasMatch(value!.trim());
 
+  static bool isValidPassword(String? value) =>
+      isNotBlank(value) && value!.length >= 8;
+
+  static bool isValidDisplayName(String? value) {
+    if (value == null) return false;
+    final length = value.trim().length;
+    return length >= 2 && length <= 80;
+  }
+
   static bool isValidIndianMobile(String? value) {
     if (!isNotBlank(value)) return false;
     final digits = value!.replaceAll(RegExp(r'\D'), '');

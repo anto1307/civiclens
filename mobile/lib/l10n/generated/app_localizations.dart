@@ -229,6 +229,234 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Dark'**
   String get themeDark;
+
+  /// Title for the login screen
+  ///
+  /// In en, this message translates to:
+  /// **'Sign In'**
+  String get authLoginTitle;
+
+  /// Subtitle explaining why users sign in on CivicLens
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to report civic issues, confirm reports, and track updates.'**
+  String get authLoginSubtitle;
+
+  /// Title for the registration screen
+  ///
+  /// In en, this message translates to:
+  /// **'Create Account'**
+  String get authRegisterTitle;
+
+  /// Subtitle on the registration screen
+  ///
+  /// In en, this message translates to:
+  /// **'Join CivicLens to help document and track local civic issues.'**
+  String get authRegisterSubtitle;
+
+  /// Title for the forgot password screen
+  ///
+  /// In en, this message translates to:
+  /// **'Reset Password'**
+  String get authForgotPasswordTitle;
+
+  /// Subtitle on the forgot password screen
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your registered email and we will send you a password reset link.'**
+  String get authForgotPasswordSubtitle;
+
+  /// Input label for display name
+  ///
+  /// In en, this message translates to:
+  /// **'Display name'**
+  String get authDisplayNameLabel;
+
+  /// Input label for email address
+  ///
+  /// In en, this message translates to:
+  /// **'Email address'**
+  String get authEmailLabel;
+
+  /// Input label for password
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get authPasswordLabel;
+
+  /// Input label for confirming password
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm password'**
+  String get authConfirmPasswordLabel;
+
+  /// Accessibility tooltip to reveal password text
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get authShowPassword;
+
+  /// Accessibility tooltip to mask password text
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get authHidePassword;
+
+  /// Primary button label to submit login
+  ///
+  /// In en, this message translates to:
+  /// **'Sign In'**
+  String get authSignInButton;
+
+  /// Primary button label to submit registration
+  ///
+  /// In en, this message translates to:
+  /// **'Create Account'**
+  String get authRegisterButton;
+
+  /// Primary button label to request a password reset email
+  ///
+  /// In en, this message translates to:
+  /// **'Send Reset Link'**
+  String get authSendResetLinkButton;
+
+  /// Link label navigating from login to forgot password
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password?'**
+  String get authForgotPasswordLink;
+
+  /// Prompt text before the Create Account link on login
+  ///
+  /// In en, this message translates to:
+  /// **'New to CivicLens?'**
+  String get authNoAccountPrompt;
+
+  /// Prompt text before the Sign In link on registration
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account?'**
+  String get authHaveAccountPrompt;
+
+  /// Navigation link returning to the login screen
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Sign In'**
+  String get authBackToLogin;
+
+  /// Button label to sign out of the current account
+  ///
+  /// In en, this message translates to:
+  /// **'Sign Out'**
+  String get authSignOutButton;
+
+  /// Action allowing users to return to public browsing
+  ///
+  /// In en, this message translates to:
+  /// **'Continue browsing Feed'**
+  String get authContinueAsGuest;
+
+  /// Short disclaimer shown on auth screens
+  ///
+  /// In en, this message translates to:
+  /// **'CivicLens is an independent community platform and is not an official government app.'**
+  String get authIndependentDisclaimer;
+
+  /// Message shown after registration when email confirmation is required
+  ///
+  /// In en, this message translates to:
+  /// **'Check your email to verify your account before signing in.'**
+  String get authEmailVerificationBanner;
+
+  /// Neutral confirmation message after requesting password reset
+  ///
+  /// In en, this message translates to:
+  /// **'If an account exists for that email, a password reset link has been sent.'**
+  String get authPasswordResetSentBanner;
+
+  /// Banner shown when stored auth session expired and could not be refreshed
+  ///
+  /// In en, this message translates to:
+  /// **'Your session has expired. Please sign in again.'**
+  String get authSessionExpiredBanner;
+
+  /// Badge text when signed-in user email is not yet confirmed
+  ///
+  /// In en, this message translates to:
+  /// **'Email verification pending'**
+  String get authEmailUnverifiedLabel;
+
+  /// Validation error for display name field
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name between 2 and 80 characters.'**
+  String get authValidationDisplayName;
+
+  /// Validation error for email field
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address.'**
+  String get authValidationEmail;
+
+  /// Validation error for password field
+  ///
+  /// In en, this message translates to:
+  /// **'Password must be at least 8 characters.'**
+  String get authValidationPassword;
+
+  /// Validation error when confirm password does not match
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords do not match.'**
+  String get authValidationPasswordMismatch;
+
+  /// Safe error message for invalid login credentials
+  ///
+  /// In en, this message translates to:
+  /// **'Incorrect email or password. Please try again.'**
+  String get authErrorInvalidCredentials;
+
+  /// Error when signing in with an unconfirmed email
+  ///
+  /// In en, this message translates to:
+  /// **'Please verify your email address before signing in.'**
+  String get authErrorEmailNotConfirmed;
+
+  /// Error when registering with an already-used email
+  ///
+  /// In en, this message translates to:
+  /// **'An account with this email already exists.'**
+  String get authErrorUserAlreadyExists;
+
+  /// Error when backend rejects weak password
+  ///
+  /// In en, this message translates to:
+  /// **'Please choose a stronger password (at least 8 characters).'**
+  String get authErrorWeakPassword;
+
+  /// Error when rate limit is hit
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Please wait a moment and try again.'**
+  String get authErrorRateLimited;
+
+  /// Error when device is offline
+  ///
+  /// In en, this message translates to:
+  /// **'No internet connection. Check your network and try again.'**
+  String get authErrorNetwork;
+
+  /// Error shown when Supabase URL/key are not configured at runtime
+  ///
+  /// In en, this message translates to:
+  /// **'Backend configuration is missing. Provide Supabase settings via .env.json.'**
+  String get authErrorNotConfigured;
+
+  /// Generic safe authentication error message
+  ///
+  /// In en, this message translates to:
+  /// **'Authentication failed. Please try again.'**
+  String get authErrorGeneric;
 }
 
 class _AppLocalizationsDelegate

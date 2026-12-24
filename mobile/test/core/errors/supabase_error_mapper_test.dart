@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:civiclens/core/errors/app_exception.dart' as app_ex;
 import 'package:civiclens/core/errors/failure.dart';
 import 'package:civiclens/core/errors/supabase_error_mapper.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -19,11 +20,98 @@ void main() {
       );
     });
 
-    test('maps AuthException to safe AuthFailure key', () {
-      final result = SupabaseErrorMapper.map(
-        const AuthException('Raw internal auth detail', statusCode: '400'),
+    test('maps AuthException to safe AuthFailure keys', () {
+      expect(
+        SupabaseErrorMapper.map(
+          const AuthException('Raw internal auth detail', statusCode: '400'),
+        ),
+        const AuthFailure(message: 'auth_error', code: '400'),
       );
-      expect(result, const AuthFailure(message: 'auth_error', code: '400'));
+      expect(
+        SupabaseErrorMapper.map(
+          const AuthException(
+            'Invalid login credentials',
+            code: 'invalid_credentials',
+            statusCode: '400',
+          ),
+        ),
+        const AuthFailure(
+          message: 'invalid_credentials',
+          code: 'invalid_credentials',
+        ),
+      );
+      expect(
+        SupabaseErrorMapper.map(
+          const AuthException(
+            'Email not confirmed',
+            code: 'email_not_confirmed',
+          ),
+        ),
+        const AuthFailure(
+          message: 'email_not_confirmed',
+          code: 'email_not_confirmed',
+        ),
+      );
+      expect(
+        SupabaseErrorMapper.map(
+          const AuthException(
+            'User already registered',
+            code: 'user_already_exists',
+          ),
+        ),
+        const AuthFailure(
+          message: 'user_already_exists',
+          code: 'user_already_exists',
+        ),
+      );
+      expect(
+        SupabaseErrorMapper.map(
+          const AuthException('Weak password', code: 'weak_password'),
+        ),
+        const AuthFailure(message: 'weak_password', code: 'weak_password'),
+      );
+      expect(
+        SupabaseErrorMapper.map(
+          const AuthException('Too many requests', statusCode: '429'),
+        ),
+        const AuthFailure(message: 'rate_limited', code: '429'),
+      );
+      expect(
+        SupabaseErrorMapper.map(
+          const AuthException('JWT expired', code: 'session_expired'),
+        ),
+        const AuthFailure(message: 'session_expired', code: 'session_expired'),
+      );
+      expect(
+        SupabaseErrorMapper.map(
+          const AuthException('SocketException: failed host lookup'),
+        ),
+        const AuthFailure(message: 'network_unavailable'),
+      );
+    });
+
+    test('maps internal AuthException and ServerException codes safely', () {
+      expect(
+        SupabaseErrorMapper.map(
+          const app_ex.AuthException(
+            message: 'Session expired.',
+            code: 'session_expired',
+          ),
+        ),
+        const AuthFailure(message: 'session_expired', code: 'session_expired'),
+      );
+      expect(
+        SupabaseErrorMapper.map(
+          const app_ex.ServerException(
+            message: 'Missing config',
+            code: 'supabase_not_configured',
+          ),
+        ),
+        const ServerFailure(
+          message: 'supabase_not_configured',
+          code: 'supabase_not_configured',
+        ),
+      );
     });
 
     test('maps PostgrestException and StorageException to safe keys', () {

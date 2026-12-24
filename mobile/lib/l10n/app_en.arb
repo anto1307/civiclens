@@ -87,5 +87,157 @@
   "themeDark": "Dark",
   "@themeDark": {
     "description": "Dark theme mode option label"
+  },
+  "authLoginTitle": "Sign In",
+  "@authLoginTitle": {
+    "description": "Title for the login screen"
+  },
+  "authLoginSubtitle": "Sign in to report civic issues, confirm reports, and track updates.",
+  "@authLoginSubtitle": {
+    "description": "Subtitle explaining why users sign in on CivicLens"
+  },
+  "authRegisterTitle": "Create Account",
+  "@authRegisterTitle": {
+    "description": "Title for the registration screen"
+  },
+  "authRegisterSubtitle": "Join CivicLens to help document and track local civic issues.",
+  "@authRegisterSubtitle": {
+    "description": "Subtitle on the registration screen"
+  },
+  "authForgotPasswordTitle": "Reset Password",
+  "@authForgotPasswordTitle": {
+    "description": "Title for the forgot password screen"
+  },
+  "authForgotPasswordSubtitle": "Enter your registered email and we will send you a password reset link.",
+  "@authForgotPasswordSubtitle": {
+    "description": "Subtitle on the forgot password screen"
+  },
+  "authDisplayNameLabel": "Display name",
+  "@authDisplayNameLabel": {
+    "description": "Input label for display name"
+  },
+  "authEmailLabel": "Email address",
+  "@authEmailLabel": {
+    "description": "Input label for email address"
+  },
+  "authPasswordLabel": "Password",
+  "@authPasswordLabel": {
+    "description": "Input label for password"
+  },
+  "authConfirmPasswordLabel": "Confirm password",
+  "@authConfirmPasswordLabel": {
+    "description": "Input label for confirming password"
+  },
+  "authShowPassword": "Show password",
+  "@authShowPassword": {
+    "description": "Accessibility tooltip to reveal password text"
+  },
+  "authHidePassword": "Hide password",
+  "@authHidePassword": {
+    "description": "Accessibility tooltip to mask password text"
+  },
+  "authSignInButton": "Sign In",
+  "@authSignInButton": {
+    "description": "Primary button label to submit login"
+  },
+  "authRegisterButton": "Create Account",
+  "@authRegisterButton": {
+    "description": "Primary button label to submit registration"
+  },
+  "authSendResetLinkButton": "Send Reset Link",
+  "@authSendResetLinkButton": {
+    "description": "Primary button label to request a password reset email"
+  },
+  "authForgotPasswordLink": "Forgot password?",
+  "@authForgotPasswordLink": {
+    "description": "Link label navigating from login to forgot password"
+  },
+  "authNoAccountPrompt": "New to CivicLens?",
+  "@authNoAccountPrompt": {
+    "description": "Prompt text before the Create Account link on login"
+  },
+  "authHaveAccountPrompt": "Already have an account?",
+  "@authHaveAccountPrompt": {
+    "description": "Prompt text before the Sign In link on registration"
+  },
+  "authBackToLogin": "Back to Sign In",
+  "@authBackToLogin": {
+    "description": "Navigation link returning to the login screen"
+  },
+  "authSignOutButton": "Sign Out",
+  "@authSignOutButton": {
+    "description": "Button label to sign out of the current account"
+  },
+  "authContinueAsGuest": "Continue browsing Feed",
+  "@authContinueAsGuest": {
+    "description": "Action allowing users to return to public browsing"
+  },
+  "authIndependentDisclaimer": "CivicLens is an independent community platform and is not an official government app.",
+  "@authIndependentDisclaimer": {
+    "description": "Short disclaimer shown on auth screens"
+  },
+  "authEmailVerificationBanner": "Check your email to verify your account before signing in.",
+  "@authEmailVerificationBanner": {
+    "description": "Message shown after registration when email confirmation is required"
+  },
+  "authPasswordResetSentBanner": "If an account exists for that email, a password reset link has been sent.",
+  "@authPasswordResetSentBanner": {
+    "description": "Neutral confirmation message after requesting password reset"
+  },
+  "authSessionExpiredBanner": "Your session has expired. Please sign in again.",
+  "@authSessionExpiredBanner": {
+    "description": "Banner shown when stored auth session expired and could not be refreshed"
+  },
+  "authEmailUnverifiedLabel": "Email verification pending",
+  "@authEmailUnverifiedLabel": {
+    "description": "Badge text when signed-in user email is not yet confirmed"
+  },
+  "authValidationDisplayName": "Enter a name between 2 and 80 characters.",
+  "@authValidationDisplayName": {
+    "description": "Validation error for display name field"
+  },
+  "authValidationEmail": "Enter a valid email address.",
+  "@authValidationEmail": {
+    "description": "Validation error for email field"
+  },
+  "authValidationPassword": "Password must be at least 8 characters.",
+  "@authValidationPassword": {
+    "description": "Validation error for password field"
+  },
+  "authValidationPasswordMismatch": "Passwords do not match.",
+  "@authValidationPasswordMismatch": {
+    "description": "Validation error when confirm password does not match"
+  },
+  "authErrorInvalidCredentials": "Incorrect email or password. Please try again.",
+  "@authErrorInvalidCredentials": {
+    "description": "Safe error message for invalid login credentials"
+  },
+  "authErrorEmailNotConfirmed": "Please verify your email address before signing in.",
+  "@authErrorEmailNotConfirmed": {
+    "description": "Error when signing in with an unconfirmed email"
+  },
+  "authErrorUserAlreadyExists": "An account with this email already exists.",
+  "@authErrorUserAlreadyExists": {
+    "description": "Error when registering with an already-used email"
+  },
+  "authErrorWeakPassword": "Please choose a stronger password (at least 8 characters).",
+  "@authErrorWeakPassword": {
+    "description": "Error when backend rejects weak password"
+  },
+  "authErrorRateLimited": "Too many attempts. Please wait a moment and try again.",
+  "@authErrorRateLimited": {
+    "description": "Error when rate limit is hit"
+  },
+  "authErrorNetwork": "No internet connection. Check your network and try again.",
+  "@authErrorNetwork": {
+    "description": "Error when device is offline"
+  },
+  "authErrorNotConfigured": "Backend configuration is missing. Provide Supabase settings via .env.json.",
+  "@authErrorNotConfigured": {
+    "description": "Error shown when Supabase URL/key are not configured at runtime"
+  },
+  "authErrorGeneric": "Authentication failed. Please try again.",
+  "@authErrorGeneric": {
+    "description": "Generic safe authentication error message"
   }
 }

@@ -1,6 +1,9 @@
 import 'package:civiclens/app/di/injection.dart';
 import 'package:civiclens/app/router/app_router.dart';
 import 'package:civiclens/core/theme/app_theme.dart';
+import 'package:civiclens/features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:civiclens/features/auth/presentation/bloc/auth_event.dart';
+import 'package:civiclens/features/auth/presentation/bloc/auth_state.dart';
 import 'package:civiclens/features/settings/presentation/cubit/locale_cubit.dart';
 import 'package:civiclens/features/settings/presentation/cubit/theme_cubit.dart';
 import 'package:civiclens/l10n/generated/app_localizations.dart';
@@ -25,8 +28,12 @@ class _CivicLensAppState extends State<CivicLensApp> {
   @override
   void initState() {
     super.initState();
+    final authBloc = sl<AuthBloc>();
+    if (authBloc.state.status == AuthStatus.initial) {
+      authBloc.add(const AuthStarted());
+    }
     _ownsRouter = widget.router == null;
-    _router = widget.router ?? createAppRouter();
+    _router = widget.router ?? createAppRouter(authBloc: authBloc);
   }
 
   @override
@@ -41,6 +48,7 @@ class _CivicLensAppState extends State<CivicLensApp> {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
+        BlocProvider<AuthBloc>.value(value: sl<AuthBloc>()),
         BlocProvider<LocaleCubit>.value(value: sl<LocaleCubit>()),
         BlocProvider<ThemeCubit>.value(value: sl<ThemeCubit>()),
       ],

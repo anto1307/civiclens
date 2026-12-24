@@ -20,5 +20,23 @@ void main() {
       expect(Validators.isValidIndianMobile('12345'), isFalse);
       expect(Validators.isValidIndianMobile('5876543210'), isFalse);
     });
+
+    test('validates passwords with minimum length of 8 characters', () {
+      expect(Validators.isValidPassword('strongpass'), isTrue);
+      expect(Validators.isValidPassword('12345678'), isTrue);
+      expect(Validators.isValidPassword('1234567'), isFalse);
+      expect(Validators.isValidPassword('        '), isFalse);
+      expect(Validators.isValidPassword(null), isFalse);
+    });
+
+    test('validates display names between 2 and 80 trimmed characters', () {
+      expect(Validators.isValidDisplayName('An'), isTrue);
+      expect(Validators.isValidDisplayName('A' * 80), isTrue);
+      expect(Validators.isValidDisplayName('  Anthony  '), isTrue);
+      expect(Validators.isValidDisplayName('A'), isFalse);
+      expect(Validators.isValidDisplayName('   '), isFalse);
+      expect(Validators.isValidDisplayName('A' * 81), isFalse);
+      expect(Validators.isValidDisplayName(null), isFalse);
+    });
   });
 }

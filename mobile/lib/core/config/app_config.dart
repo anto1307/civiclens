@@ -13,6 +13,9 @@ abstract final class AppConfig {
     'SUPABASE_ANON_KEY',
   );
 
+  /// Deep-link callback matching AndroidManifest.xml and supabase/config.toml.
+  static const String authRedirectUrl = 'in.civiclens.app://auth-callback';
+
   /// True when both non-placeholder Supabase URL and anon key are provided.
   static bool get isSupabaseConfigured =>
       isValidConfig(url: supabaseUrl, anonKey: supabaseAnonKey, env: appEnv);

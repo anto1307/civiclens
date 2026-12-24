@@ -7,6 +7,15 @@ import 'package:civiclens/core/network/network_info_impl.dart';
 import 'package:civiclens/core/services/preferences_service.dart';
 import 'package:civiclens/core/services/supabase_service.dart';
 import 'package:civiclens/core/utils/app_logger.dart';
+import 'package:civiclens/features/auth/data/datasources/supabase_auth_datasource.dart';
+import 'package:civiclens/features/auth/data/repositories/auth_repository_impl.dart';
+import 'package:civiclens/features/auth/domain/repositories/auth_repository.dart';
+import 'package:civiclens/features/auth/domain/usecases/restore_session.dart';
+import 'package:civiclens/features/auth/domain/usecases/send_password_reset_email.dart';
+import 'package:civiclens/features/auth/domain/usecases/sign_in_with_email.dart';
+import 'package:civiclens/features/auth/domain/usecases/sign_out.dart';
+import 'package:civiclens/features/auth/domain/usecases/sign_up_with_email.dart';
+import 'package:civiclens/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:civiclens/features/settings/presentation/cubit/locale_cubit.dart';
 import 'package:civiclens/features/settings/presentation/cubit/theme_cubit.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
@@ -21,6 +30,7 @@ Future<void> configureDependencies({
   SharedPreferences? sharedPreferences,
   SupabaseService? supabaseService,
   NetworkInfo? networkInfo,
+  AuthRepository? authRepository,
 }) async {
   if (!sl.isRegistered<PreferencesService>()) {
     final prefs = sharedPreferences ?? await SharedPreferences.getInstance();
@@ -36,6 +46,65 @@ Future<void> configureDependencies({
   if (!sl.isRegistered<SupabaseService>()) {
     sl.registerLazySingleton<SupabaseService>(
       () => supabaseService ?? SupabaseService(),
+    );
+  }
+
+  if (!sl.isRegistered<AuthRemoteDataSource>()) {
+    sl.registerLazySingleton<AuthRemoteDataSource>(
+      () => SupabaseAuthDataSource(sl<SupabaseService>()),
+    );
+  }
+
+  if (!sl.isRegistered<AuthRepository>()) {
+    sl.registerLazySingleton<AuthRepository>(
+      () =>
+          authRepository ??
+          AuthRepositoryImpl(
+            remoteDataSource: sl<AuthRemoteDataSource>(),
+            networkInfo: sl<NetworkInfo>(),
+          ),
+    );
+  }
+
+  if (!sl.isRegistered<RestoreSession>()) {
+    sl.registerLazySingleton<RestoreSession>(
+      () => RestoreSession(sl<AuthRepository>()),
+    );
+  }
+
+  if (!sl.isRegistered<SignInWithEmail>()) {
+    sl.registerLazySingleton<SignInWithEmail>(
+      () => SignInWithEmail(sl<AuthRepository>()),
+    );
+  }
+
+  if (!sl.isRegistered<SignUpWithEmail>()) {
+    sl.registerLazySingleton<SignUpWithEmail>(
+      () => SignUpWithEmail(sl<AuthRepository>()),
+    );
+  }
+
+  if (!sl.isRegistered<SendPasswordResetEmail>()) {
+    sl.registerLazySingleton<SendPasswordResetEmail>(
+      () => SendPasswordResetEmail(sl<AuthRepository>()),
+    );
+  }
+
+  if (!sl.isRegistered<SignOut>()) {
+    sl.registerLazySingleton<SignOut>(() => SignOut(sl<AuthRepository>()));
+  }
+
+  if (!sl.isRegistered<AuthBloc>()) {
+    sl.registerLazySingleton<AuthBloc>(
+      () => AuthBloc(
+        authRepository: sl<AuthRepository>(),
+        restoreSession: sl<RestoreSession>(),
+        signInWithEmail: sl<SignInWithEmail>(),
+        signUpWithEmail: sl<SignUpWithEmail>(),
+        sendPasswordResetEmail: sl<SendPasswordResetEmail>(),
+        signOut: sl<SignOut>(),
+      ),
+      dispose: (bloc) => bloc.close(),
     );
   }
 

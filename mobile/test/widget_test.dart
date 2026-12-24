@@ -30,10 +30,20 @@ void main() {
         expect(find.byType(NavigationBar), findsOneWidget);
         expect(find.byType(NavigationDestination), findsNWidgets(3));
 
-        // Switch to Report tab
+        // Tapping protected Report tab while logged out redirects to Login
         await tester.tap(find.text('Report'));
         await tester.pumpAndSettle();
-        expect(find.text('Submit a Civic Report'), findsOneWidget);
+        expect(find.widgetWithText(AppBar, 'Sign In'), findsOneWidget);
+        expect(find.byType(NavigationBar), findsNothing);
+
+        // Guest can return to Feed
+        final guestButton = find.text('Continue browsing Feed');
+        await tester.ensureVisible(guestButton);
+        await tester.pumpAndSettle();
+        await tester.tap(guestButton);
+        await tester.pumpAndSettle();
+        expect(find.text('Community Feed'), findsOneWidget);
+        expect(find.byType(NavigationBar), findsOneWidget);
 
         // Switch to Profile tab
         await tester.tap(find.text('Profile'));
